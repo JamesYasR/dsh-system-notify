@@ -100,6 +100,9 @@ sudo apt install libnotify-bin libglib2.0-bin pulseaudio-utils wmctrl
 
 ## 安装
 
+要求 DSH `0.2.0-rc.2` 及以上的 `0.2` / `0.3` 系列（已在 DSH `0.3.0-rc.4`
+上验证）。包里的 `engines.dsh` 与 `dsh.compatibility.dsh` 都声明了这一范围。
+
 ### 从 GitHub 安装
 
 ```bash
@@ -115,6 +118,11 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-system-notify
 也可以打开 DSH Web UI：**设置 → 插件 → 安装**，填入 GitHub 地址或本地目录。
 
 安装后打开 **设置 → 系统通知**。插件默认启用；设置页顶部会显示检测到的后端和缺失的系统依赖。
+
+已安装使用时优先选 GitHub 源：本地 `link:` 安装一旦原目录被移动或删除，
+插件就会因悬空链接无法加载。如果更新后不再通知，请先在插件页确认它处于
+启用状态，且 **设置 → 系统通知** 页面能打开；若仍残留旧的 `link:` 依赖，
+用上面的 GitHub 命令重新安装即可。
 
 ## 配置项
 
@@ -310,7 +318,7 @@ Toast 使用 `activationType="protocol"`、`launch="dsh://open"`，并带一个�
 ```bash
 git clone https://github.com/JamesYasR/dsh-system-notify.git
 cd dsh-system-notify
-node --test          # 单元测试：配置、格式化、策略、交互动作、平台 payload、上传
+node --test          # 单元测试：清单、配置、格式化、策略、交互动作、平台 payload、上传
 npm run verify       # 所有运行时模块语法检查
 python tools/generate-sounds.py   # 重新生成内置 WAV
 python tools/generate-icon.py     # 重新生成 icon.png（Pillow）

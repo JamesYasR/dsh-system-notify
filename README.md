@@ -101,6 +101,10 @@ Clickable notifications use the standard `org.freedesktop.Notifications` DBus in
 
 ## Install
 
+Requires DSH `0.2.0-rc.2` or newer in the `0.2`/`0.3` lines (validated on
+DSH `0.3.0-rc.4`). The package declares this range in both `engines.dsh` and
+`dsh.compatibility.dsh`.
+
 ### From GitHub
 
 ```bash
@@ -116,6 +120,12 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-system-notify
 Or use the DSH Web UI: **Settings → Plugins → Install** and provide the GitHub spec or the local directory.
 
 After installation open **Settings → System Notifications** (系统通知). The plugin is enabled by default. The settings page shows the detected backends and any missing OS packages.
+
+For an installed plugin prefer the GitHub source: a local `link:` install stops
+working as soon as its checkout directory is moved or deleted. If notifications
+stop after an update, check that the bundle is enabled on the Plugins page and
+that `dsh-system-notify` appears under **Settings → System Notifications**. If a
+stale `link:` entry remains, reinstall with the GitHub command above.
 
 ## Settings reference
 
@@ -327,7 +337,7 @@ Duplicate suppression: a question suppresses the immediately following `blocked`
 ```bash
 git clone https://github.com/JamesYasR/dsh-system-notify.git
 cd dsh-system-notify
-node --test          # unit tests: config, formatting, policy, interactive actions, payload builders, uploads
+node --test          # unit tests: manifest, config, formatting, policy, interactive actions, payload builders, uploads
 npm run verify       # syntax-check every runtime module
 python tools/generate-sounds.py   # regenerate bundled WAVs
 python tools/generate-icon.py     # regenerate icon.png (Pillow)
@@ -357,7 +367,7 @@ lib/win-protocol.mjs   HKCU dsh-system-notify:// protocol registration
 lib/win-toast.ps1      WinRT toast + sound helper (Windows)
 lib/responder.ps1      Windows toast-action protocol handler
 client/client.js       Settings → System Notifications page
-test/                  Node built-in test runner suites
+test/                  Node built-in test runner suites (incl. manifest.test.mjs)
 tools/                 asset generators (sounds, icon)
 ```
 

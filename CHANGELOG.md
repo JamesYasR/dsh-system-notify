@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.0 — 2026-12-20
+
+DSH 0.3 compatibility declaration and manifest checks.
+
+- **Stale DSH support range**: `dsh.compatibility.dsh` still stopped at
+  `<0.3.0-0`, and the package had no `engines.dsh` declaration, so DSH could
+  not enforce the plugin's compatibility at install/startup and newer plugin
+  indexes could treat it as unsupported on DSH 0.3. Both fields now declare
+  `>=0.2.0-rc.2 <0.4.0-0`, and `dsh.compatibility.dshReleases` lists
+  `0.3.0-rc.2` and `0.3.0-rc.4` as compatible.
+- **Verified against DSH `0.3.0-rc.4`**: the bundle row, `settings.section`
+  settings page, `dsh-system-notify://` action protocol and Windows toast
+  delivery all load and run on the current desktop runtime.
+- **Install from GitHub for persistence**: a local `link:` install points at
+  a checkout directory; deleting that directory leaves a dangling junction
+  and the plugin cannot load. README now recommends the GitHub source for
+  installed use and explains how to recover from a disabled/stale local row.
+- Added manifest regression tests for package/runtime version agreement and
+  DSH compatibility declarations (66 tests total).
+
 ## 1.1.0 — 2026-10-27
 
 Interactive notifications and custom sound files.
