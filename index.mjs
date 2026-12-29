@@ -33,7 +33,7 @@ export const name = 'dsh-system-notify'
 
 const PACKAGE_DIR = path.dirname(fileURLToPath(import.meta.url))
 const PLATFORM = process.platform
-const VERSION = '1.2.0'
+const VERSION = '1.2.1'
 
 function publicCapabilities(capabilities, iconAvailable) {
   const view = {
@@ -300,6 +300,7 @@ export function apply(ctx) {
       capabilities: publicCapabilities(capabilities, resolveIconPath(PACKAGE_DIR, config.iconPath)),
       styleSamples,
       client: clientBundleStatus(),
+      workflowAvailable: service('workflowEngine') !== undefined,
       interactive: {
         available: interactive.canInteract(),
         protocolReady: state.protocolReady

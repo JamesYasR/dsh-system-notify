@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.1
+
+- Support DeepSeek Harness `0.4.0-rc.1` in the manifest.
+- Move the notification form to the installed plugin's detail page.
+- Hide the workflow notification option when the host has no workflow engine.
+
 ## 1.2.0 — 2026-12-20
 
 DSH 0.3 compatibility declaration and manifest checks.

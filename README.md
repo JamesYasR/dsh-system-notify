@@ -25,7 +25,7 @@ Codex only runs a hook when a turn completes. This plugin is event-aware:
 | Sound selection | ❌ | ✅ system / chime / alert / custom WAV/OGG |
 | Quiet hours & cooldown | ❌ | ✅ |
 | Click to focus DSH | ❌ | ✅ configurable |
-| Settings UI | ❌ | ✅ Settings → System Notifications |
+| Settings UI | ❌ | ✅ Plugins → Installed → System Notifications |
 
 Everything is local. No network calls, no telemetry, no data leaves the machine.
 
@@ -101,9 +101,7 @@ Clickable notifications use the standard `org.freedesktop.Notifications` DBus in
 
 ## Install
 
-Requires DSH `0.2.0-rc.2` or newer in the `0.2`/`0.3` lines (validated on
-DSH `0.3.0-rc.4`). The package declares this range in both `engines.dsh` and
-`dsh.compatibility.dsh`.
+Supports DSH `0.2.0-rc.2` through `0.3.x`, plus `0.4.0-rc.1`.
 
 ### From GitHub
 
@@ -117,14 +115,14 @@ dsh plugin --profile desktop add github:JamesYasR/dsh-system-notify
 dsh plugin --profile desktop add /absolute/path/to/dsh-system-notify
 ```
 
-Or use the DSH Web UI: **Settings → Plugins → Install** and provide the GitHub spec or the local directory.
+Or use the DSH Web UI: **Plugins → Add plugin** and provide the GitHub spec or the local directory.
 
-After installation open **Settings → System Notifications** (系统通知). The plugin is enabled by default. The settings page shows the detected backends and any missing OS packages.
+After installation open **Plugins → Installed → System Notifications** (系统通知). The plugin is enabled by default. The settings page shows the detected backends and any missing OS packages.
 
 For an installed plugin prefer the GitHub source: a local `link:` install stops
 working as soon as its checkout directory is moved or deleted. If notifications
 stop after an update, check that the bundle is enabled on the Plugins page and
-that `dsh-system-notify` appears under **Settings → System Notifications**. If a
+that `dsh-system-notify` appears under **Plugins → Installed → System Notifications**. If a
 stale `link:` entry remains, reinstall with the GitHub command above.
 
 ## Settings reference
@@ -149,7 +147,7 @@ Override the location with `DSH_SYSTEM_NOTIFY_CONFIG=/path/to/config.json`.
 | `events.goalComplete` | `true` | Long-running goal completed. |
 | `events.goalBlocked` | `true` | Long-running goal blocked. |
 | `events.subagentComplete` | `false` | A subagent run ended. |
-| `events.workflowComplete` | `false` | A workflow run ended. |
+| `events.workflowComplete` | `false` | A workflow run ended (legacy hosts with the workflow engine). |
 | `style` | `standard` | `privacy` / `simple` / `standard` / `detailed`. |
 | `language` | `auto` | `auto` / `zh` / `en`. |
 | `sound.enabled` | `true` | Play sounds at all. |
@@ -267,7 +265,7 @@ selectors. Uploaded files are validated by container magic and stored in:
 | Approval needed | `approval/request` (notified before delegating) |
 | Goal completed / blocked | `goal/changed` with operation `complete` / `block` |
 | Subagent finished | `subagent/end` |
-| Workflow finished | `workflow/end` |
+| Workflow finished (legacy hosts) | `workflow/end` |
 | Custom | agent tool `send_desktop_notification` |
 
 Duplicate suppression: a question suppresses the immediately following `blocked` turn notification (60 s window), and a goal notification suppresses a redundant turn-complete toast (8 s window).
@@ -313,7 +311,7 @@ Duplicate suppression: a question suppresses the immediately following `blocked`
 
 ### Interactive buttons do nothing
 
-- Confirm **Settings → System Notifications → Interactive notifications** is enabled and the event is checked.
+- Confirm **Plugins → Installed → System Notifications → Interactive notifications** is enabled and the event is checked.
 - Windows: the settings page shows the protocol status. If it is `✗`, run the plugin while your user can write `HKCU\Software\Classes` (no admin needed), then reload the plugin.
 - Ubuntu: install `libglib2.0-bin` (gdbus/dbus-monitor) and `zenity` for text/checklist dialogs.
 - Option buttons may be hidden by a notification daemon that limits actions; **Open DSH** still works.
@@ -327,7 +325,7 @@ Duplicate suppression: a question suppresses the immediately following `blocked`
 
 ### Still stuck
 
-- Enable the plugin, then use **Send test notification** / **Preview sound** in Settings.
+- Enable the plugin, then use **Send test notification** / **Preview sound** on the plugin page.
 - Inspect the config file path shown at the bottom of the settings page.
 - Set `DSH_SYSTEM_NOTIFY_DRY_RUN=1` in the Host environment to log the computed payload instead of delivering it.
 - Check the DSH host log for `[dsh-system-notify]` warnings.
@@ -366,7 +364,7 @@ lib/tool.mjs           optional send_desktop_notification tool
 lib/win-protocol.mjs   HKCU dsh-system-notify:// protocol registration
 lib/win-toast.ps1      WinRT toast + sound helper (Windows)
 lib/responder.ps1      Windows toast-action protocol handler
-client/client.js       Settings → System Notifications page
+client/client.js       Plugins → Installed → System Notifications page
 test/                  Node built-in test runner suites (incl. manifest.test.mjs)
 tools/                 asset generators (sounds, icon)
 ```

@@ -24,7 +24,7 @@ Codex 只在每轮结束时执行一个 hook；本插件是事件驱动的：
 | 音效选择 | ❌ | ✅ 系统 / 清脆 / 警示 / 自定义 |
 | 免打扰与冷却 | ❌ | ✅ |
 | 点击唤起 DSH | ❌ | ✅ 可开关 |
-| 图形设置页 | ❌ | ✅ 设置 → 系统通知 |
+| 图形设置页 | ❌ | ✅ 插件 → 已安装 → 系统通知 |
 
 全部在本机完成，不联网、不上报、不把内容写到磁盘。
 
@@ -100,8 +100,7 @@ sudo apt install libnotify-bin libglib2.0-bin pulseaudio-utils wmctrl
 
 ## 安装
 
-要求 DSH `0.2.0-rc.2` 及以上的 `0.2` / `0.3` 系列（已在 DSH `0.3.0-rc.4`
-上验证）。包里的 `engines.dsh` 与 `dsh.compatibility.dsh` 都声明了这一范围。
+支持 DSH `0.2.0-rc.2` 至 `0.3.x`，以及 `0.4.0-rc.1`。
 
 ### 从 GitHub 安装
 
@@ -115,13 +114,13 @@ dsh plugin --profile desktop add github:JamesYasR/dsh-system-notify
 dsh plugin --profile desktop add /absolute/path/to/dsh-system-notify
 ```
 
-也可以打开 DSH Web UI：**设置 → 插件 → 安装**，填入 GitHub 地址或本地目录。
+也可以打开 DSH Web UI：**插件 → 添加插件**，填入 GitHub 地址或本地目录。
 
-安装后打开 **设置 → 系统通知**。插件默认启用；设置页顶部会显示检测到的后端和缺失的系统依赖。
+安装后打开 **插件 → 已安装 → 系统通知**。插件默认启用；设置页顶部会显示检测到的后端和缺失的系统依赖。
 
 已安装使用时优先选 GitHub 源：本地 `link:` 安装一旦原目录被移动或删除，
 插件就会因悬空链接无法加载。如果更新后不再通知，请先在插件页确认它处于
-启用状态，且 **设置 → 系统通知** 页面能打开；若仍残留旧的 `link:` 依赖，
+启用状态，且 **插件 → 已安装 → 系统通知** 页面能打开；若仍残留旧的 `link:` 依赖，
 用上面的 GitHub 命令重新安装即可。
 
 ## 配置项
@@ -146,7 +145,7 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-system-notify
 | `events.goalComplete` | `true` | 长期目标完成。 |
 | `events.goalBlocked` | `true` | 长期目标受阻。 |
 | `events.subagentComplete` | `false` | 子代理结束。 |
-| `events.workflowComplete` | `false` | 工作流结束。 |
+| `events.workflowComplete` | `false` | 工作流结束（仅限仍提供工作流引擎的旧版宿主）。 |
 | `style` | `standard` | `privacy` / `simple` / `standard` / `detailed`。 |
 | `language` | `auto` | `auto` / `zh` / `en`。 |
 | `sound.enabled` | `true` | 是否播放音效。 |
@@ -294,7 +293,7 @@ Toast 使用 `activationType="protocol"`、`launch="dsh://open"`，并带一个�
 
 ### 交互按钮没有反应
 
-- 确认 **设置 → 系统通知 → 交互式通知** 已开启，且对应事件已勾选。
+- 确认 **插件 → 已安装 → 系统通知 → 交互式通知** 已开启，且对应事件已勾选。
 - Windows：设置页会显示协议状态；如果为 `✗`，确认当前用户可以写 `HKCU\Software\Classes`（无需管理员），然后重新加载插件。
 - Ubuntu：安装 `libglib2.0-bin`（gdbus/dbus-monitor）；文本/勾选需要 `zenity`。
 - 通知守护进程可能限制按钮数量；此时仍可使用 **打开 DSH**。

@@ -72,7 +72,7 @@ function mountClient(moduleExports) {
   return component
 }
 
-test('client module registers one settings.section page', () => {
+test('client module registers one configuration form on its bundle page', () => {
   const { moduleExports } = loadClientModule()
   assert.equal(moduleExports.name, 'dsh-system-notify')
   assert.equal(Array.from(moduleExports.inject).join(','), 'slots')
@@ -81,7 +81,7 @@ test('client module registers one settings.section page', () => {
   const ctx = {
     slots: {
       inject(slot, callback) {
-        assert.equal(slot, 'settings.section')
+        assert.equal(slot, 'plugins.bundle.config')
         return callback()
       },
       register(meta, component) {
@@ -92,9 +92,8 @@ test('client module registers one settings.section page', () => {
   }
   moduleExports.apply(ctx)
   assert.equal(registrations.length, 1)
-  assert.equal(registrations[0].meta.name, 'settings.section')
-  assert.equal(registrations[0].meta.id, 'dsh-system-notify')
-  assert.equal(registrations[0].meta.label(), '系统通知')
+  assert.equal(registrations[0].meta.name, 'plugins.bundle.config')
+  assert.equal(registrations[0].meta.key, 'dsh-system-notify')
 })
 
 test('client settings page renders its loading state without throwing', () => {
@@ -137,7 +136,8 @@ test('client settings page renders the loaded configuration form', () => {
       standard: { title: '任务完成', lines: ['示例会话', '摘要'] },
       detailed: { title: '任务完成 · 示例会话', lines: ['摘要', 'C:\\workspace\\demo'] }
     },
-    client: { registered: true }
+    client: { registered: true },
+    workflowAvailable: false
   }
   const react = fakeReact([snapshot, config, '', false])
   const { moduleExports } = loadClientModule(react)
@@ -147,6 +147,7 @@ test('client settings page renders the loaded configuration form', () => {
   assert.equal(tree.type, 'div')
   const serialized = JSON.stringify(tree)
   assert.ok(serialized.includes('系统通知'))
+  assert.ok(!serialized.includes('工作流完成'))
   assert.ok(serialized.includes('普通事件自定义音频'))
   assert.ok(serialized.includes('C:\\\\sounds\\\\done.wav'))
 })

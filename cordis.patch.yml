@@ -8,7 +8,7 @@
 #   Windows: %APPDATA%\dsh-system-notify\config.json
 #   Linux:   $XDG_CONFIG_HOME/dsh-system-notify/config.json (default ~/.config/...)
 #
-# Every option is also editable in Settings -> 系统通知 / System Notifications.
+# Every option is also editable in Plugins -> Installed -> 系统通知 / System Notifications.
 - insert:
     - id: dsh-system-notify
       name: 'dsh-system-notify'

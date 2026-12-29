@@ -1,7 +1,7 @@
 // dsh-system-notify settings page.
 //
 // Loaded by the Harness Web shell as a dynamic client module. Registers one
-// `settings.section` page; all state lives on the host at
+// configuration form on the plugin detail page; all state lives on the host at
 // <config dir>/config.json and is read/written through the plugin's two
 // same-origin routes (/dsh-system-notify/config and /test).
 window.__ModuleLoader__.load({ id: "dsh-system-notify", factory: (require) => {
@@ -12,7 +12,7 @@ window.__ModuleLoader__.load({ id: "dsh-system-notify", factory: (require) => {
   var h = React.createElement;
 
   var SECTION_ID = "dsh-system-notify";
-  var SLOT = "settings.section";
+  var SLOT = "plugins.bundle.config";
 
   var ZH = {
     title: "系统通知",
@@ -633,7 +633,9 @@ window.__ModuleLoader__.load({ id: "dsh-system-notify", factory: (require) => {
         h("ul", { style: S.noteList }, notes.map(function (note, index) { return h("li", { key: index }, note); }))) : null,
 
       h(Section, { title: tr("events"), hint: tr("eventsHint") },
-        h("div", { style: S.grid }, Object.keys(T.eventLabels).map(function (key) {
+        h("div", { style: S.grid }, Object.keys(T.eventLabels).filter(function (key) {
+          return key !== "workflowComplete" || snap.workflowAvailable !== false;
+        }).map(function (key) {
           var labels = eventLabel(key);
           return h(Check, {
             key: key,
@@ -813,9 +815,7 @@ window.__ModuleLoader__.load({ id: "dsh-system-notify", factory: (require) => {
     ctx.slots.inject(SLOT, function () {
       return ctx.slots.register({
         name: SLOT,
-        id: SECTION_ID,
-        order: 55,
-        label: function () { return tr("title"); }
+        key: SECTION_ID
       }, function () { return h(App); });
     });
   };
