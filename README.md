@@ -101,7 +101,8 @@ Clickable notifications use the standard `org.freedesktop.Notifications` DBus in
 
 ## Install
 
-Supports DSH `0.2.0-rc.2` through `0.3.x`, plus `0.4.0-rc.1`.
+Supports DSH `0.2.0-rc.2` through `0.4.x` (verified against `0.4.0-rc.1`;
+`0.5.0` and later are not declared compatible yet).
 
 ### From GitHub
 

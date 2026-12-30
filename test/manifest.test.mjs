@@ -14,8 +14,8 @@ test('package version matches the version reported by the host plugin', () => {
   assert.equal(runtimeVersion[1], manifest.version)
 })
 
-test('DSH engine and compatibility declarations agree and cover 0.3.0-rc.4 and 0.4.0-rc.1', () => {
-  const range = '>=0.2.0-rc.2 <0.4.0-0 || 0.4.0-rc.1'
+test('DSH engine and compatibility declarations agree and cover the 0.4.x line', () => {
+  const range = '>=0.2.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0'
   assert.equal(manifest.engines.dsh, range)
   assert.equal(manifest.dsh.compatibility.dsh, range)
   assert.equal(manifest.dsh.compatibility.dshReleases['0.3.0-rc.4'], 'compatible')

@@ -1,6 +1,6 @@
 {
   "name": "dsh-system-notify",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Codex-style desktop notifications for DeepSeek Harness: task finished, errors, questions and goals, with configurable events, custom sounds, notification style, privacy, interactive approve/answer buttons and click-to-focus. Windows and Ubuntu.",
   "type": "module",
   "license": "MIT",
@@ -43,7 +43,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.0-rc.2 <0.4.0-0 || 0.4.0-rc.1"
+    "dsh": ">=0.2.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -54,7 +54,7 @@
       "platform": "web"
     },
     "compatibility": {
-      "dsh": ">=0.2.0-rc.2 <0.4.0-0 || 0.4.0-rc.1",
+      "dsh": ">=0.2.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0",
       "dshReleases": {
         "0.2.0-rc.2": "compatible",
         "0.3.0-rc.2": "compatible",

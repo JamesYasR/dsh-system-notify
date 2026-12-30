@@ -100,7 +100,7 @@ sudo apt install libnotify-bin libglib2.0-bin pulseaudio-utils wmctrl
 
 ## 安装
 
-支持 DSH `0.2.0-rc.2` 至 `0.3.x`，以及 `0.4.0-rc.1`。
+支持 DSH `0.2.0-rc.2` 至 `0.4.x`（已在 `0.4.0-rc.1` 上验证；暂未声明兼容 `0.5.0` 及以上版本）。
 
 ### 从 GitHub 安装
 

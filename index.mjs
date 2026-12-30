@@ -33,7 +33,7 @@ export const name = 'dsh-system-notify'
 
 const PACKAGE_DIR = path.dirname(fileURLToPath(import.meta.url))
 const PLATFORM = process.platform
-const VERSION = '1.2.1'
+const VERSION = '1.2.2'
 
 function publicCapabilities(capabilities, iconAvailable) {
   const view = {

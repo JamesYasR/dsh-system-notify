@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.2
+
+- **Widen the DSH support range to the whole `0.4.x` line**: `engines.dsh` and
+  `dsh.compatibility.dsh` now use
+  `>=0.2.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`. Existing 0.2.x / 0.3.x
+  support is retained, and future 0.4.0 candidates, the 0.4.0 stable release,
+  and 0.4.x patch releases are accepted. `0.5.0` and later remain excluded.
+- **Verified against DSH `0.4.0-rc.1`**: no further host or client API change
+  was required beyond the 1.2.1 adaptation; the plugin loads, its settings
+  entry is registered, and desktop notification delivery works.
+
 ## 1.2.1
 
 - Support DeepSeek Harness `0.4.0-rc.1` in the manifest.
